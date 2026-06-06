@@ -1,3 +1,10 @@
+class ControllerApp
+  def self.call(env)
+    action = env["action_dispatch.request.path_parameters"][:method].to_sym
+    ApplicationController.action(action).call(env)
+  end
+end
+
 Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -7,4 +14,6 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  match "/:method" => ControllerApp, via: :all
 end
